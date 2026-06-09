@@ -12,6 +12,7 @@ import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.nmp.studentproject.model.Student
+import com.nmp.studentproject.util.FileHelper
 
 class ListViewModel(application: Application): AndroidViewModel(application) {
     val studentsLD = MutableLiveData<ArrayList<Student>>()
@@ -33,8 +34,16 @@ class ListViewModel(application: Application): AndroidViewModel(application) {
                 val result = Gson().fromJson<List<Student>>(it, sType)
                 studentsLD.value = result as ArrayList<Student>?
                 loadingLD.value = false
-
                 Log.d("showvoley", result.toString())
+
+                val filehelper = FileHelper(getApplication())
+                val jsonString = Gson().toJson(result)
+                Log.d("print_file_write", jsonString)
+                filehelper.writeToFile(jsonString)
+
+                val resultfromfile =
+                    Gson().fromJson<List<Student>>(filehelper.readFromFile(), sType)
+                Log.d("print_file_read", resultfromfile.toString())
             },
             {
                 Log.d("showvoley", it.toString())
@@ -64,5 +73,12 @@ class ListViewModel(application: Application): AndroidViewModel(application) {
         queue?.cancelAll(TAG)
     }
 
+    fun testSaveFile() {
+        val fileHelper = FileHelper(getApplication())
+        fileHelper.writeToFile("Hello, World!")
+        val content = fileHelper.readFromFile()
+        Log.d("print_file", content)
+        Log.d("print_file", fileHelper.getFilePath())
+    }
 
 }

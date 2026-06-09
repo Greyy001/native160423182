@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     id("androidx.navigation.safeargs.kotlin")
+    id("kotlin-kapt")
 }
 
 android {
@@ -20,6 +21,7 @@ android {
 
     buildFeatures{
         viewBinding = true
+        dataBinding = true
     }
 
     buildTypes {
@@ -42,6 +44,7 @@ android {
 
 dependencies {
 
+    implementation("com.squareup.picasso:picasso:2.8")
     implementation(libs.volley)
     implementation(libs.gson)
     implementation(libs.coroutinesCore)
